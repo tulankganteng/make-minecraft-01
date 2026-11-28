@@ -1,0 +1,11 @@
+{
+  "name": "skyfall-isles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A voxel sky sandbox where gravity flips at the skyline and island edges crumble.",
+  "scripts": {
+    "serve": "node serve.ts",
+    "build": "node main.ts"
+  }
+}

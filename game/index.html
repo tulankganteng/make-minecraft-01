@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles</title>
+<meta name="description" content="Skyfall Isles — a voxel sky sandbox where gravity flips at the skyline and island edges crumble into the clouds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131a30'/%3E%3Cpath d='M8 20l8-8 8 8-8 5z' fill='%23ffcf94'/%3E%3Cpath d='M8 20l8 5 8-5-8 2z' fill='%231f6f77'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/theme.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="world-view" aria-label="Skyfall Isles voxel world"></canvas>
+
+  <section id="hud" class="hud is-hidden" aria-live="polite">
+    <header class="hud__bar">
+      <div class="panel progress">
+        <span class="eyebrow">SKY-GEMS</span>
+        <div class="gem-row" id="gem-row"></div>
+        <span class="progress__count" id="gem-count">0 / 6</span>
+      </div>
+
+      <div class="hud__right">
+        <div class="panel gravity" id="gravity-card">
+          <span class="eyebrow">GRAVITY</span>
+          <strong id="gravity-word">DOWN</strong>
+        </div>
+        <div class="altimeter" id="altimeter">
+          <div class="altimeter__band" id="alt-band"></div>
+          <div class="altimeter__tick" id="alt-tick"></div>
+          <span class="altimeter__label">SKYLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="reticle" id="reticle"><i></i><i></i></div>
+
+    <div class="hud__flip is-hidden" id="flip-hint">SKYLINE &mdash; press <b>G</b> to reverse gravity</div>
+
+    <footer class="hud__floor">
+      <div class="objective">
+        <span class="objective__dot"></span>
+        <span id="objective-text">Find the six sky-gems</span>
+        <span class="objective__near" id="nearest-gem"></span>
+      </div>
+      <div class="belt" id="belt"></div>
+    </footer>
+
+    <div class="tagline" id="tagline">seed &mdash; · alt 0 · 0 placed</div>
+  </section>
+
+  <div id="toast-stack" class="toasts"></div>
+
+  <section id="title-screen" class="overlay title">
+    <div class="title__content">
+      <span class="eyebrow">A VOXEL SANDBOX ABOVE THE CLOUDS</span>
+      <h1 class="wordmark">SKYFALL<em>ISLES</em></h1>
+      <p class="title__lede">Six sky-gems hang in the broken archipelago. Island rims shed their blocks into the clouds, and at the skyline gravity turns itself over &mdash; so the only way to the sixth gem is to fall <b>up</b>.</p>
+      <div class="title__buttons">
+        <button class="button button--hot" id="btn-enter" type="button">Step onto the isles</button>
+        <button class="button" id="btn-reseed" type="button">Another sky</button>
+      </div>
+      <div class="title__seed">DETERMINISTIC SEED <span id="seed-readout">&mdash;</span></div>
+      <ul class="controls" aria-label="controls">
+        <li><b>W A S D</b> walk</li>
+        <li><b>Mouse</b> look</li>
+        <li><b>Space</b> jump</li>
+        <li><b>G</b> flip gravity in the skyline</li>
+        <li><b>Left click</b> mine</li>
+        <li><b>Right click</b> place</li>
+        <li><b>1&ndash;6</b> pick block</li>
+        <li><b>Esc</b> pause</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="loading-screen" class="overlay loading">
+    <div class="loading__inner">
+      <span class="eyebrow">GATHERING THE ISLES</span>
+      <h2 class="loading__title">Lost between two skies</h2>
+      <div class="loading__track"><span id="loading-fill"></span></div>
+      <p class="loading__note" id="loading-note">pulling the first island out of the clouds&hellip;</p>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="overlay pause is-hidden">
+    <div class="pause__inner">
+      <span class="eyebrow">THE ISLES WAIT</span>
+      <h2>Paused</h2>
+      <p>Click anywhere to take up the climb again.</p>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay ending is-hidden">
+    <div class="ending__card">
+      <span class="eyebrow" id="end-kicker">THE ISLES</span>
+      <h2 id="end-title">Isles Restored</h2>
+      <p id="end-copy"></p>
+      <dl class="ending__stats" id="end-stats"></dl>
+      <div class="ending__buttons">
+        <button class="button button--hot" id="btn-again" type="button">Climb again</button>
+        <button class="button" id="btn-fresh" type="button">New sky</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
